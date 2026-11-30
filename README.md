@@ -1,5 +1,7 @@
 # Ridge-to-reef sediment management under uncertainty: a Bayesian belief network approach
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23428358.svg)](https://doi.org/10.5281/zenodo.23428358)
+
 **Oleson Lab | University of Hawaiʻi at Mānoa**
 
 ## Overview
@@ -93,6 +95,8 @@ Spatial input datasets are available from the U.S. Geological Survey ScienceBase
 If you use this code or data, please cite:
 
 > Oleson et al. (*under review*). Ridge-to-reef sediment management under uncertainty: a Bayesian belief network approach. *Environmental Management*.
+
+To cite the code and data, use the Zenodo archive: https://doi.org/10.5281/zenodo.23428358. This DOI always points to the latest release; each release also has its own DOI.
 
 ## Contact
 
