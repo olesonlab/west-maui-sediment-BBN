@@ -19,6 +19,10 @@ We developed an expert-elicited Bayesian belief network (BBN) model of streamban
 - Treating fill terraces and co-occurring disturbances at the high-erosion cells (Alternative H_A) reduces bank erosion by 78%.
 - Fixing fill terraces within 200 m of road crossings (Alternative R_200) reduces bank erosion by 30%. Pig and road-crossing actions alone reduce it by less than 6%.
 
+## Version 1.1.1 (Fig. 2 labels)
+
+Version 1.1.1 changes only Fig. 2. `scripts/fig2_map.py` now places each subwatershed name at a fixed position and angle so that it lies fully inside its own subwatershed. Kahana and Honokōwai moved into their basins, names in the narrow northern basins run along the basin axis, and Nāpili 2-3 and 4-5 are set on one line. `figures/Fig2.pdf` and `figures/Fig2.png` are regenerated. No data, model outputs or other figures changed.
+
 ## Version 1.1.0 (final model run)
 
 Version 1.1.0 adds the GeNIe model file, the final ARIES rasters (baseline and 12 alternatives), the subwatershed and land-tenure layers, and the scripts that regenerate Figs. 2–7 and S1–S3, Table 2 (with the ArcGIS zonal summaries behind its percentages) and Tables S3, S5 and S6 from the rasters. The submitted manuscript uses these outputs throughout. Run `bash run_all.sh` from the repository root (`pip install -r requirements.txt` first). See `docs/README_v1.1.0.md` for contents and methods notes. The v1.0.0 files below, built from the earlier results workbook, are retained for the record.

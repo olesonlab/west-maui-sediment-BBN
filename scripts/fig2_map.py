@@ -13,7 +13,7 @@ from PIL import Image
 plt.rcParams.update({'font.family':'Liberation Sans','pdf.fonttype':42,'ps.fonttype':42,'font.size':8})
 SUB,TEN,CTY,OUT=sys.argv[1:5]
 NORTH=[2,4,6,8,9,13,14,16,20,22]; SOUTH=[26,28,30,31,35]; KAANAPALI=33   # Kāʻanapali is modeled with Kahua
-NAMES={2:'Honolua',4:'Mokuleʻia Bay',6:'Kahauiki',8:'Mokupeʻa',9:'Honokahua',13:'Nāpili\n2-3',14:'Nāpili\n4-5',
+NAMES={2:'Honolua',4:'Mokuleʻia Bay',6:'Kahauiki',8:'Mokupeʻa',9:'Honokahua',13:'Nāpili 2-3',14:'Nāpili 4-5',
        16:'Honokeana',20:'Kaʻōpala',22:'Kahana',26:'Māhinahina',28:'Honokōwai',30:'Hanakaʻōʻō',31:'Kahua',33:'Kāʻanapali',35:'Wahikuli'}
 r=shapefile.Reader(SUB); ws={rec['New_Number']:shape(s.__geo_interface__).buffer(0) for s,rec in zip(r.shapes(),r.records())}
 analyzed=NORTH+SOUTH+[KAANAPALI]
@@ -50,16 +50,28 @@ for k in analyzed: draw(ws[k],fc='none',ec='black',lw=0.5,zorder=4)
 for k,g in ws.items():
     if k not in analyzed: draw(g,fc='none',ec='#9a9a9a',lw=0.3,zorder=4)
 draw(north,fc='none',ec='#1565e0',lw=2.0,zorder=5); draw(south,fc='none',ec='#e0198c',lw=2.0,zorder=5)
-OFF={2:(600,600),4:(-2300,1500),6:(150,0),8:(400,-200),9:(1200,-1300),13:(0,150),14:(250,-150),16:(-300,100),20:(250,-250),22:(900,-200),
-     26:(-200,250),28:(1300,100),30:(0,0),31:(-150,0),33:(-200,0),35:(0,-150)}
-ROT={9:-58,16:-28,20:-28}
+# Label anchors (UTM 4N m) and angles, chosen so each label lies fully inside its subwatershed
+# (searched with a 10-60 m clearance; Hanakaʻōʻō, Kāʻanapali and Wahikuli already fit at their representative points).
+POS={2:(748177,2320769,-30),
+     6:(746049,2323633,-26),
+     8:(746556,2322159,-12),
+     9:(748213,2318247,-30),
+     13:(744119,2322570,-34),
+     14:(745485,2320966,-32),
+     16:(743846,2321567,-30),
+     20:(745237,2320269,-26),
+     22:(747418,2317716,0),
+     26:(744262,2318310,0),
+     28:(748801,2315192,0),
+     31:(741217,2316749,-20)}
 for k,nm in NAMES.items():
-    p=ws[k].representative_point(); dx,dy=OFF.get(k,(0,0))
+    p=ws[k].representative_point()
     if k==4:
-        ax.annotate(nm,xy=(p.x,p.y),xytext=(p.x+dx,p.y+dy),fontsize=6.5,fontweight='bold',ha='center',va='center',zorder=7,
+        ax.annotate(nm,xy=(p.x,p.y),xytext=(p.x-2300,p.y+1500),fontsize=6.5,fontweight='bold',ha='center',va='center',zorder=7,
                     arrowprops=dict(arrowstyle='-',lw=0.5,color='black',shrinkA=1,shrinkB=0))
     else:
-        ax.text(p.x+dx,p.y+dy,nm,fontsize=6.5,fontweight='bold',ha='center',va='center',rotation=ROT.get(k,0),zorder=7,linespacing=0.95)
+        x,y,rot=POS.get(k,(p.x,p.y,0))
+        ax.text(x,y,nm,fontsize=6.5,fontweight='bold',ha='center',va='center',rotation=rot,rotation_mode='anchor',zorder=7)
 # graticule ticks
 tf=Transformer.from_crs(4326,32604,always_xy=True)
 for lon in (-156.7,-156.6):
